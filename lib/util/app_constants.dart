@@ -11,7 +11,6 @@ class AppConstants {
   static const double cardListBorderRadius = 16;
   static const double cardResumoBorderRadius = 28;
   static const Map<int, double> mapGridSizeOptions = {
-    // 1: 0.70,
     2: 0.685,
     3: 0.66,
     4: 0.645,
@@ -19,7 +18,7 @@ class AppConstants {
   };
 
   // STRINGS
-  static const String versaoApp = "7.1.4";
+  static const String versaoApp = "7.1.6";
   static const String nomeApp = "BookTracker Fschmatz";
   static const String appNameHomePage = "BookTracker";
   static const String repositoryLink = "https://github.com/Fschmatz/booktrackerv2";

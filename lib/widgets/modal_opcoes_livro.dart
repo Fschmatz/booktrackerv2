@@ -5,6 +5,7 @@ import 'package:booktrackerv2/widgets/capa_livro.dart';
 import 'package:flutter/material.dart';
 
 import '../util/toast_utils.dart';
+import '../util/widget/segmented_widget_list.dart';
 import 'modal_info_tile.dart';
 
 class ModalOpcoesLivro extends StatelessWidget {
@@ -124,37 +125,31 @@ class ModalOpcoesLivro extends StatelessWidget {
                     ),
                   ),
                 ),
-              Card(
+              SegmentedWidgetList(
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                clipBehavior: Clip.antiAlias,
-                color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: Icon(Icons.edit_outlined),
-                      title: Text("Editar"),
-                      onTap: () {
-                        Navigator.of(context).pop();
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (BuildContext context) => EditarLivro(livro: livro),
-                          ),
-                        );
-                      },
-                    ),
-                    Divider(),
-                    ListTile(
-                      leading: Icon(Icons.delete_outline_outlined),
-                      title: Text("Excluir"),
-                      onTap: () {
-                        Navigator.of(context).pop();
-                        _showAlertDialogOkDelete(context);
-                      },
-                    ),
-                  ],
-                ),
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.edit_outlined),
+                    title: const Text("Editar"),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (BuildContext context) => EditarLivro(livro: livro),
+                        ),
+                      );
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.delete_outline_outlined),
+                    title: const Text("Excluir"),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _showAlertDialogOkDelete(context);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

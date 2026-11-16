@@ -75,7 +75,7 @@ class _ListaLivroHomeState extends State<ListaLivroHome> {
                 },
               ),
         const SizedBox(
-          height: 50,
+          height: 75,
         )
       ],
     );

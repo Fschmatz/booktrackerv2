@@ -137,7 +137,7 @@ class _CardResumoState extends State<CardResumo> {
     }
 
     return Card(
-      margin: EdgeInsets.fromLTRB(16, 0, 16, (widget.useGrid ? 10 : 12)),
+      margin: EdgeInsets.fromLTRB(16, 4, 16, (widget.useGrid ? 10 : 12)),
       color: colorScheme.surfaceContainerHighest,
       elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppConstants.cardResumoBorderRadius)),
@@ -408,9 +408,9 @@ class _CardResumoState extends State<CardResumo> {
                         const SizedBox(height: 8),
                         _buildInfoRow(
                           context,
-                          label: "Este mês",
+                          label: "Adic. no mês",
                           content: Text(
-                            "$adicionadosEsteMes ${adicionadosEsteMes == 1 ? 'livro' : 'livros'} adic.",
+                            "$adicionadosEsteMes ${adicionadosEsteMes == 1 ? 'livro' : 'livros'}",
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: colorScheme.onSurface,

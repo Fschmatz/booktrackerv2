@@ -3,6 +3,7 @@ import 'package:booktrackerv2/pages/estatisticas.dart';
 import 'package:booktrackerv2/pages/lista_livro_home.dart';
 import 'package:booktrackerv2/util/app_constants.dart';
 import 'package:flutter/material.dart';
+import 'package:m3e_buttons/m3e_buttons.dart';
 
 import '../enum/situacao_livro.dart';
 import '../main.dart';
@@ -117,36 +118,22 @@ class Home extends StatelessWidget {
       ),
       body: ListView(
         children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Row(
-              children: _activeDestinations.asMap().entries.map((entry) {
-                final int index = entry.key;
-                final SituacaoLivro dest = entry.value;
-                final bool isSelected = currentTabIndex == index;
-                final colorscheme = Theme.of(context).colorScheme;
-
-                return Padding(
-                  padding: EdgeInsets.only(right: index == _activeDestinations.length - 1 ? 0 : 8),
-                  child: FilterChip(
-                    label: Text(dest.nome),
-                    selected: isSelected,
-                    showCheckmark: false,
-                    avatar: IconTheme(
-                      data: IconThemeData(
-                        color: isSelected ? colorscheme.onSecondaryContainer : colorscheme.onSurfaceVariant,
-                        size: 18,
-                      ),
-                      child: Icon(isSelected ? dest.selectedIcon : dest.icon),
-                    ),
-                    selectedColor: colorscheme.secondaryContainer,
-                    onSelected: (bool selected) {
-                      if (!isSelected) {
-                        _executeOnDestinationSelected(context, dest);
-                      }
-                    },
-                  ),
+            child: M3EToggleButtonGroup(
+              type: M3EButtonGroupType.connected,
+              selectedIndex: currentTabIndex >= 0 ? currentTabIndex : 0,
+              onSelectedIndexChanged: (index) {
+                if (index != null && index != currentTabIndex && index < _activeDestinations.length) {
+                  _executeOnDestinationSelected(context, _activeDestinations[index]);
+                }
+              },
+              actions: _activeDestinations.map((dest) {
+                return M3EToggleButtonGroupAction(
+                  label: Text(dest.nome),
+                  icon: Icon(dest.icon),
+                  checkedIcon: Icon(dest.selectedIcon),
+                  semanticLabel: dest.nome,
                 );
               }).toList(),
             ),
