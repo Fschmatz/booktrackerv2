@@ -11,6 +11,8 @@ class LivroForm extends StatelessWidget {
   final TextEditingController nomeController;
   final TextEditingController autorController;
   final TextEditingController paginasController;
+  final TextEditingController observacaoController;
+  final TextEditingController keywordsController;
   final bool nomeValido;
   final VoidCallback onSalvar;
 
@@ -25,6 +27,8 @@ class LivroForm extends StatelessWidget {
     required this.nomeController,
     required this.autorController,
     required this.paginasController,
+    required this.observacaoController,
+    required this.keywordsController,
     required this.nomeValido,
     required this.onSalvar,
   });
@@ -156,6 +160,28 @@ class LivroForm extends StatelessWidget {
             border: OutlineInputBorder(),
           ),
         ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: observacaoController,
+          maxLength: 250,
+          maxLines: null,
+          decoration: const InputDecoration(
+            labelText: "Observação",
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: keywordsController,
+          maxLength: 150,
+          decoration: const InputDecoration(
+            labelText: "Marcadores",
+            border: OutlineInputBorder(),
+          ),
+        ),
+        SizedBox(
+          height: 125,
+        )
       ],
     );
   }

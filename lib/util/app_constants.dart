@@ -5,11 +5,12 @@ class AppConstants {
   static const String showResumePageCardAppParameter = "showResumePageCard";
   static const String expandResumePageCardAppParameter = "expandResumePageCard";
   static const String gridSizeAppParameter = "gridSize";
+  static const String showPagesOnGridCoverAppParameter = "showPagesOnGridCover";
 
   // VARIOS
   static const double cardGridBorderRadius = 16;
   static const double cardListBorderRadius = 16;
-  static const double cardResumoBorderRadius = 28;
+  static const double cardResumoBorderRadius = 16;
   static const Map<int, double> mapGridSizeOptions = {
     2: 0.685,
     3: 0.66,
@@ -18,7 +19,7 @@ class AppConstants {
   };
 
   // STRINGS
-  static const String versaoApp = "7.1.6";
+  static const String versaoApp = "7.2.0";
   static const String nomeApp = "BookTracker Fschmatz";
   static const String appNameHomePage = "BookTracker";
   static const String repositoryLink = "https://github.com/Fschmatz/booktrackerv2";
@@ -26,14 +27,20 @@ class AppConstants {
 
   static const String changelogUltimaVersao = '''
 $versaoApp
+- Chip de páginas
+- Observações para o livro
+- Keywords para o livro
+- Ajustes de interface
+''';
+
+  static const String changelogsAntigos = '''
+7.1.6
 - Card de resumo
 - Página do histórico
 - Ajustes de interface
 - Opções de colunas para o grid 
-- Fixes
-''';
-
-  static const String changelogsAntigos = '''
+- Fixes  
+  
 7.0.3
 - Material Expressive
 - Flutter 3.44 

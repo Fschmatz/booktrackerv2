@@ -195,6 +195,13 @@ class _ConfigsState extends State<Configs> {
                   ],
                 ),
               ),
+              SettingsSwitch(
+                enabled: useGrid,
+                title: "Exibir páginas na capa",
+                parameterKey: AppConstants.showPagesOnGridCoverAppParameter,
+                subtitle: 'Exibir a quantidade de páginas sobre a capa no grid',
+                defaultValue: false,
+              ),
               const SettingsSwitch(
                 title: "Exibir card de resumo",
                 parameterKey: AppConstants.showResumePageCardAppParameter,

@@ -13,6 +13,8 @@ class Livro {
   String? criadoEm;
   String? lendoEm;
   String? finalizadoEm;
+  String? observacao;
+  String? keywords;
 
   Livro({
     this.id,
@@ -24,6 +26,8 @@ class Livro {
     this.criadoEm,
     this.lendoEm,
     this.finalizadoEm,
+    this.observacao,
+    this.keywords,
   });
 
   factory Livro.fromMap(Map<String, dynamic> map) {
@@ -37,6 +41,8 @@ class Livro {
       criadoEm: map[LivroDao.columnCriadoEm] as String?,
       lendoEm: map[LivroDao.columnLendoEm] as String?,
       finalizadoEm: map[LivroDao.columnFinalizadoEm] as String?,
+      observacao: map[LivroDao.columnObservacao] as String?,
+      keywords: map[LivroDao.columnKeywords] as String?,
     );
   }
 
@@ -51,6 +57,8 @@ class Livro {
       LivroDao.columnCriadoEm: criadoEm,
       LivroDao.columnLendoEm: lendoEm,
       LivroDao.columnFinalizadoEm: finalizadoEm,
+      LivroDao.columnObservacao: observacao,
+      LivroDao.columnKeywords: keywords,
     };
   }
 
@@ -64,6 +72,8 @@ class Livro {
     String? criadoEm,
     String? lendoEm,
     String? finalizadoEm,
+    String? observacao,
+    String? keywords,
   }) {
     return Livro(
       id: id ?? this.id,
@@ -75,6 +85,8 @@ class Livro {
       criadoEm: criadoEm ?? this.criadoEm,
       lendoEm: lendoEm ?? this.lendoEm,
       finalizadoEm: finalizadoEm ?? this.finalizadoEm,
+      observacao: observacao ?? this.observacao,
+      keywords: keywords ?? this.keywords,
     );
   }
 

@@ -6,7 +6,7 @@ import 'package:sqflite/sqflite.dart';
 
 class DatabaseHelper {
   static const _databaseName = "BookTracker.db";
-  static const _databaseVersion = 4;
+  static const _databaseVersion = 5;
 
   // Livros
   static const tableLivros = 'livro';
@@ -19,6 +19,8 @@ class DatabaseHelper {
   static const columnCriadoEm = 'criadoEm';
   static const columnLendoEm = 'lendoEm';
   static const columnFinalizadoEm = 'finalizadoEm';
+  static const columnObservacao = 'observacao';
+  static const columnKeywords = 'keywords';
 
   // App Parameters
   static const tableAppParameters = 'app_parameters';
@@ -60,7 +62,9 @@ class DatabaseHelper {
             $columnCapa BLOB,
             $columnCriadoEm TEXT,
             $columnLendoEm TEXT,
-            $columnFinalizadoEm TEXT
+            $columnFinalizadoEm TEXT,
+            $columnObservacao TEXT,
+            $columnKeywords TEXT
           )
           ''');
 
@@ -90,6 +94,11 @@ class DatabaseHelper {
 
     if (oldVersion < 4) {
       await db.execute('ALTER TABLE $tableLivros ADD COLUMN $columnLendoEm TEXT');
+    }
+
+    if (oldVersion < 5) {
+      await db.execute('ALTER TABLE $tableLivros ADD COLUMN $columnObservacao TEXT');
+      await db.execute('ALTER TABLE $tableLivros ADD COLUMN $columnKeywords TEXT');
     }
   }
 }

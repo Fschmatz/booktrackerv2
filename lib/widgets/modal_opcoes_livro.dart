@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../util/toast_utils.dart';
 import '../util/widget/segmented_widget_list.dart';
+import 'modal_info_card.dart';
 import 'modal_info_tile.dart';
 
 class ModalOpcoesLivro extends StatelessWidget {
@@ -107,23 +108,25 @@ class ModalOpcoesLivro extends StatelessWidget {
                 ),
               ),
               if (isGrid || livro.criadoEm != null)
-                Card(
+                SegmentedWidgetList(
                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                  clipBehavior: Clip.antiAlias,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Column(
-                      children: [
-                        if (isGrid && livro.numPaginas != null && livro.numPaginas != 0)
-                          ModalInfoTile(label: "Nº de Páginas:", value: livro.numPaginas.toString()),
-                        if (livro.criadoEm != null) ModalInfoTile(label: "Adicionado em:", value: livro.criadoEm!),
-                        if (livro.lendoEm != null && livro.lendoEm!.isNotEmpty) ModalInfoTile(label: "Lendo em:", value: livro.lendoEm!),
-                        if (livro.finalizadoEm != null && livro.isFinalizado()) ModalInfoTile(label: "Finalizado em:", value: livro.finalizadoEm!),
-                      ],
-                    ),
-                  ),
+                  children: [
+                    if (isGrid && livro.numPaginas != null && livro.numPaginas != 0)
+                      ModalInfoTile(label: "Nº de Páginas:", value: livro.numPaginas.toString()),
+                    if (livro.criadoEm != null) ModalInfoTile(label: "Adicionado em:", value: livro.criadoEm!),
+                    if (livro.lendoEm != null && livro.lendoEm!.isNotEmpty) ModalInfoTile(label: "Lendo em:", value: livro.lendoEm!),
+                    if (livro.finalizadoEm != null && livro.isFinalizado()) ModalInfoTile(label: "Finalizado em:", value: livro.finalizadoEm!),
+                  ],
+                ),
+              if (livro.observacao != null && livro.observacao!.isNotEmpty)
+                ModalInfoCard(
+                  label: "Observação",
+                  value: livro.observacao!,
+                ),
+              if (livro.keywords != null && livro.keywords!.isNotEmpty)
+                ModalInfoCard(
+                  label: "Marcadores",
+                  value: livro.keywords!,
                 ),
               SegmentedWidgetList(
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

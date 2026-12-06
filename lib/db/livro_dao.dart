@@ -13,6 +13,8 @@ class LivroDao {
   static const columnCriadoEm = DatabaseHelper.columnCriadoEm;
   static const columnLendoEm = DatabaseHelper.columnLendoEm;
   static const columnFinalizadoEm = DatabaseHelper.columnFinalizadoEm;
+  static const columnObservacao = DatabaseHelper.columnObservacao;
+  static const columnKeywords = DatabaseHelper.columnKeywords;
 
   Future<Database> get database async => await DatabaseHelper.instance.database;
 

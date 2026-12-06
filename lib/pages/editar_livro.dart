@@ -25,6 +25,8 @@ class _EditarLivroState extends State<EditarLivro> {
   TextEditingController _controllerNomeLivro = TextEditingController();
   TextEditingController _controllerPaginas = TextEditingController();
   TextEditingController _controllerAutor = TextEditingController();
+  TextEditingController _controllerObservacao = TextEditingController();
+  TextEditingController _controllerKeywords = TextEditingController();
   bool _nomeValido = true;
   final _imagePicker = ImagePicker();
   Uint8List? _capa;
@@ -52,6 +54,8 @@ class _EditarLivroState extends State<EditarLivro> {
     _controllerNomeLivro.text = widget.livro.nome;
     _controllerPaginas.text = widget.livro.numPaginas.toString();
     _controllerAutor.text = widget.livro.autor!;
+    _controllerObservacao.text = widget.livro.observacao ?? '';
+    _controllerKeywords.text = widget.livro.keywords ?? '';
     _situacaoLivroSelecionado = widget.livro.situacaoLivro!;
   }
 
@@ -82,6 +86,8 @@ class _EditarLivroState extends State<EditarLivro> {
       capa: widget.livro.capa,
       finalizadoEm: novoFinalizadoEm,
       lendoEm: novoLendoEm,
+      observacao: _controllerObservacao.text,
+      keywords: _controllerKeywords.text,
     );
 
     await LivroService().atualizar(
@@ -122,6 +128,8 @@ class _EditarLivroState extends State<EditarLivro> {
         nomeController: _controllerNomeLivro,
         autorController: _controllerAutor,
         paginasController: _controllerPaginas,
+        observacaoController: _controllerObservacao,
+        keywordsController: _controllerKeywords,
         nomeValido: _nomeValido,
         onSalvar: () {
           if (validarTextFields()) {

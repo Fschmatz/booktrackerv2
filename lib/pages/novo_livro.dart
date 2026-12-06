@@ -25,6 +25,8 @@ class _NovoLivroState extends State<NovoLivro> {
   TextEditingController _controllerNomeLivro = TextEditingController();
   TextEditingController _controllerPaginas = TextEditingController();
   TextEditingController _controllerAutor = TextEditingController();
+  TextEditingController _controllerObservacao = TextEditingController();
+  TextEditingController _controllerKeywords = TextEditingController();
   bool _nomeValido = true;
   final _imagePicker = ImagePicker();
   Uint8List? _capa;
@@ -53,6 +55,8 @@ class _NovoLivroState extends State<NovoLivro> {
       criadoEm: dataAtual,
       lendoEm: _situacaoLivroSelecionado == SituacaoLivro.LENDO.id ? dataAtual : "",
       finalizadoEm: _situacaoLivroSelecionado == SituacaoLivro.LIDO.id ? dataAtual : "",
+      observacao: _controllerObservacao.text,
+      keywords: _controllerKeywords.text,
     );
 
     await LivroService().inserir(novoLivro);
@@ -89,6 +93,8 @@ class _NovoLivroState extends State<NovoLivro> {
         nomeController: _controllerNomeLivro,
         autorController: _controllerAutor,
         paginasController: _controllerPaginas,
+        observacaoController: _controllerObservacao,
+        keywordsController: _controllerKeywords,
         nomeValido: _nomeValido,
         onSalvar: () {
           if (validarTextFields()) {
