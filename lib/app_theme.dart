@@ -25,7 +25,7 @@ class AppTheme extends StatelessWidget {
           cardTheme: CardThemeData(
             color: colorScheme.surfaceContainerHigh,
             elevation: 0,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           dialogTheme: DialogThemeData(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),

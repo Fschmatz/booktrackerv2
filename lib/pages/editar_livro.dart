@@ -20,7 +20,6 @@ class EditarLivro extends StatefulWidget {
 }
 
 class _EditarLivroState extends State<EditarLivro> {
-  BorderRadius _capaBorder = BorderRadius.circular(12);
   late int _situacaoLivroSelecionado;
   TextEditingController _controllerNomeLivro = TextEditingController();
   TextEditingController _controllerPaginas = TextEditingController();
@@ -120,7 +119,6 @@ class _EditarLivroState extends State<EditarLivro> {
       ),
       body: LivroForm(
         capa: widget.livro.capa,
-        capaBorder: _capaBorder,
         onPickCapa: pickGallery,
         onRemoveCapa: removerCapa,
         situacaoSelecionada: _situacaoLivroSelecionado,

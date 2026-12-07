@@ -1,9 +1,9 @@
+import 'package:booktrackerv2/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class LivroForm extends StatelessWidget {
   final Uint8List? capa;
-  final BorderRadius capaBorder;
   final VoidCallback onPickCapa;
   final VoidCallback onRemoveCapa;
   final int situacaoSelecionada;
@@ -19,7 +19,6 @@ class LivroForm extends StatelessWidget {
   const LivroForm({
     super.key,
     required this.capa,
-    required this.capaBorder,
     required this.onPickCapa,
     required this.onRemoveCapa,
     required this.situacaoSelecionada,
@@ -36,16 +35,13 @@ class LivroForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final BorderRadius capaBorder = BorderRadius.circular(AppConstants.cardGridBorderRadius);
 
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       children: [
-        Card(
-          color: theme.colorScheme.surfaceContainerHigh,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
+        Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: theme.colorScheme.outline)),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             child: Row(

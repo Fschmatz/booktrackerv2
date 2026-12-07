@@ -120,12 +120,12 @@ class ModalOpcoesLivro extends StatelessWidget {
                 ),
               if (livro.observacao != null && livro.observacao!.isNotEmpty)
                 ModalInfoCard(
-                  label: "Observação",
+                  label: "Observação:",
                   value: livro.observacao!,
                 ),
               if (livro.keywords != null && livro.keywords!.isNotEmpty)
                 ModalInfoCard(
-                  label: "Marcadores",
+                  label: "Marcadores:",
                   value: livro.keywords!,
                 ),
               SegmentedWidgetList(

@@ -20,7 +20,6 @@ class NovoLivro extends StatefulWidget {
 }
 
 class _NovoLivroState extends State<NovoLivro> {
-  BorderRadius _capaBorder = BorderRadius.circular(12);
   int _situacaoLivroSelecionado = 1;
   TextEditingController _controllerNomeLivro = TextEditingController();
   TextEditingController _controllerPaginas = TextEditingController();
@@ -85,7 +84,6 @@ class _NovoLivroState extends State<NovoLivro> {
       ),
       body: LivroForm(
         capa: _capa,
-        capaBorder: _capaBorder,
         onPickCapa: pickGallery,
         onRemoveCapa: removerCapa,
         situacaoSelecionada: _situacaoLivroSelecionado,
